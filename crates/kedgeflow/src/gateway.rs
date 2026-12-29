@@ -914,7 +914,7 @@ mod identifier_tests {
     #[test]
     fn every_leading_entropy_byte_produces_receipt_and_sql_compatible_ids() {
         let frozen: Value =
-            serde_json::from_str(include_str!("../../../spec/kedgeflow.schema.json")).unwrap();
+            serde_json::from_str(include_str!("../spec/kedgeflow.schema.json")).unwrap();
         let id_schema =
             crate::schema::compile(&json!({"$ref":"#/$defs/Id","$defs":frozen["$defs"]})).unwrap();
         // Negative controls reproduce the old generator's two invalid prefixes.

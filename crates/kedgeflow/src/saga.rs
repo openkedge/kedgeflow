@@ -38,7 +38,7 @@ fn schema(v: &Value) -> Result<()> {
     let s = SCHEMA.get_or_init(|| {
         crate::schema::compile(
             &serde_json::from_str(include_str!(
-                "../../../spec/drafts/saga-observation-v0.1.schema.json"
+                "../spec/drafts/saga-observation-v0.1.schema.json"
             ))
             .expect("saga schema"),
         )

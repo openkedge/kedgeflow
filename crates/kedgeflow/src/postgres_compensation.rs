@@ -12,7 +12,7 @@ use serde_json::Value;
 use std::time::Duration;
 use tokio_postgres::{Client, Config, NoTls, config::SslMode};
 pub const PROFILE: &str = "KF-POSTGRES-COMPENSATION-0.1-draft";
-pub const MIGRATION: &str = include_str!("../../../migrations/postgres/0002-compensation.sql");
+pub const MIGRATION: &str = include_str!("../migrations/postgres/0002-compensation.sql");
 fn refused() -> Error {
     Error::Refused("protected PostgreSQL compensation refused".into())
 }
@@ -24,7 +24,7 @@ pub fn validate(v: &Value) -> Result<()> {
     let pin = PIN.get_or_init(|| {
         crate::schema::compile(
             &serde_json::from_str(include_str!(
-                "../../../spec/drafts/postgres-compensation-v0.1.schema.json"
+                "../spec/drafts/postgres-compensation-v0.1.schema.json"
             ))
             .expect("local SQL inverse schema"),
         )

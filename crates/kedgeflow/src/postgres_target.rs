@@ -31,7 +31,7 @@ pub fn validate(value: &Value) -> Result<()> {
     let pin = PIN.get_or_init(|| {
         crate::schema::compile(
             &serde_json::from_str(include_str!(
-                "../../../spec/drafts/postgres-target-http-v0.1.schema.json"
+                "../spec/drafts/postgres-target-http-v0.1.schema.json"
             ))
             .expect("embedded target schema"),
         )

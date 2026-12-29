@@ -38,7 +38,7 @@ fn validate(value: &Value) -> Result<()> {
     let pin = PIN.get_or_init(|| {
         crate::schema::compile(
             &serde_json::from_str(include_str!(
-                "../../../spec/drafts/compensation-leaf-v0.1.schema.json"
+                "../spec/drafts/compensation-leaf-v0.1.schema.json"
             ))
             .expect("compensation schema"),
         )

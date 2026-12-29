@@ -114,19 +114,19 @@ fn validate(value: &Value) -> Result<()> {
     let (slot, raw) = match value["profile"].as_str() {
         Some(crate::managed_drain_pending::RESERVED_PROFILE) => (
             &PENDING_SCHEMA,
-            include_str!("../../../spec/drafts/managed-pending-reserved-v0.1.schema.json"),
+            include_str!("../spec/drafts/managed-pending-reserved-v0.1.schema.json"),
         ),
         Some(crate::saga_forward::LINEAGE_PROFILE) => (
             &SAGA_SCHEMA,
-            include_str!("../../../spec/drafts/saga-forward-lineage-v0.1.schema.json"),
+            include_str!("../spec/drafts/saga-forward-lineage-v0.1.schema.json"),
         ),
         Some(PROFILE) => (
             &SCHEMA,
-            include_str!("../../../spec/drafts/reserved-lineage-v0.1.schema.json"),
+            include_str!("../spec/drafts/reserved-lineage-v0.1.schema.json"),
         ),
         Some(HIERARCHICAL_PROFILE) => (
             &HIERARCHICAL_SCHEMA,
-            include_str!("../../../spec/drafts/hierarchical-lineage-v0.1.schema.json"),
+            include_str!("../spec/drafts/hierarchical-lineage-v0.1.schema.json"),
         ),
         _ => return Err(refuse()),
     };

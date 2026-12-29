@@ -28,7 +28,7 @@ fn schema(v: &Value, kind: &str) -> Result<()> {
             .into_iter()
             .map(|kind| {
                 let mut v: Value = serde_json::from_str(include_str!(
-                    "../../../spec/drafts/inverse-qualification-v0.1.schema.json"
+                    "../spec/drafts/inverse-qualification-v0.1.schema.json"
                 ))
                 .expect("inverse schema");
                 v.as_object_mut().expect("schema object").remove("oneOf");
@@ -49,7 +49,7 @@ fn schema(v: &Value, kind: &str) -> Result<()> {
 /// Fixed application parameters for the draft inverse; metadata is never authority.
 pub fn parameter_schema() -> Value {
     let v: Value = serde_json::from_str(include_str!(
-        "../../../spec/drafts/inverse-qualification-v0.1.schema.json"
+        "../spec/drafts/inverse-qualification-v0.1.schema.json"
     ))
     .expect("inverse schema");
     v["$defs"]["parameters"].clone()

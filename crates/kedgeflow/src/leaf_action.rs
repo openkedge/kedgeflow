@@ -11,7 +11,7 @@ pub const EXTENSION: &str = "io.kedgeflow/postgres-leaf";
 
 pub fn sql_schema() -> Value {
     let schema: Value = serde_json::from_str(include_str!(
-        "../../../spec/drafts/postgres-reservation-v0.1.schema.json"
+        "../spec/drafts/postgres-reservation-v0.1.schema.json"
     ))
     .expect("embedded SQL schema");
     schema["$defs"]["Parameters"].clone()

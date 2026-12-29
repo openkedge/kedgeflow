@@ -254,7 +254,7 @@ fn validate_request(value: &Value) -> bool {
     PIN.get_or_init(|| {
         crate::schema::compile(
             &serde_json::from_str(include_str!(
-                "../../../spec/drafts/review-evidence-http-v0.1.schema.json"
+                "../spec/drafts/review-evidence-http-v0.1.schema.json"
             ))
             .expect("review request schema"),
         )

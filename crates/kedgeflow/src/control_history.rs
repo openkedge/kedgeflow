@@ -164,15 +164,15 @@ fn validate(value: &Value) -> Result<()> {
     let (slot, raw) = match value["profile"].as_str() {
         Some(crate::managed_drain_pending::CONTROL_PROFILE) => (
             &PENDING_SCHEMA,
-            include_str!("../../../spec/drafts/managed-pending-control-v0.1.schema.json"),
+            include_str!("../spec/drafts/managed-pending-control-v0.1.schema.json"),
         ),
         Some(PROFILE) => (
             &SCHEMA,
-            include_str!("../../../spec/drafts/control-history-v0.1.schema.json"),
+            include_str!("../spec/drafts/control-history-v0.1.schema.json"),
         ),
         Some(LEASE_PROFILE) => (
             &LEASE_SCHEMA,
-            include_str!("../../../spec/drafts/control-history-v0.2.schema.json"),
+            include_str!("../spec/drafts/control-history-v0.2.schema.json"),
         ),
         _ => return Err(Error::Invalid("unknown historical profile".into())),
     };

@@ -17,7 +17,7 @@ pub fn validate_control(value: &Value) -> Result<()> {
         std::sync::OnceLock::new();
     let pin = PIN.get_or_init(|| {
         let schema: Value = serde_json::from_str(include_str!(
-            "../../../spec/drafts/enforcement-control-v0.1.schema.json"
+            "../spec/drafts/enforcement-control-v0.1.schema.json"
         ))
         .map_err(|_| "invalid embedded control schema".to_owned())?;
         crate::schema::compile(&schema).map_err(|_| "invalid local control schema".to_owned())

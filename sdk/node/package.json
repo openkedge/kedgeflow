@@ -1,0 +1,68 @@
+{
+  "name": "@openkedge/kedgeflow",
+  "version": "0.9.0-alpha.2",
+  "description": "Node.js Agent Adapter SDK for the KedgeFlow protocol",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./agent-adapter": "./agent-adapter.mjs",
+    "./compensation-leaf": "./compensation-leaf.mjs",
+    "./family-saga": "./family-saga.mjs",
+    "./family-task-transport": "./family-task-transport.mjs",
+    "./family-tasks": "./family-tasks.mjs",
+    "./identity-profile": "./identity-profile.mjs",
+    "./kube-drain": "./kube-drain.mjs",
+    "./leases": "./leases.mjs",
+    "./managed-kube-drain": "./managed-kube-drain.mjs",
+    "./records": "./records.mjs",
+    "./sql-leaf": "./sql-leaf.mjs",
+    "./store": "./store.mjs",
+    "./terraform": "./terraform.mjs",
+    "./terraform-pair": "./terraform-pair.mjs",
+    "./transport": "./transport.mjs",
+    "./*.mjs": "./*.mjs"
+  },
+  "files": [
+    "*.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openkedge/kedgeflow.git",
+    "directory": "sdk/node"
+  },
+  "homepage": "https://github.com/openkedge/kedgeflow",
+  "bugs": {
+    "url": "https://github.com/openkedge/kedgeflow/issues"
+  },
+  "keywords": [
+    "kedgeflow",
+    "openkedge",
+    "agentic-control-plane",
+    "mcp",
+    "a2a",
+    "ai-agents",
+    "governance"
+  ],
+  "peerDependencies": {
+    "@modelcontextprotocol/client": ">=2.0.0",
+    "@a2a-js/sdk": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@modelcontextprotocol/client": {
+      "optional": true
+    },
+    "@a2a-js/sdk": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

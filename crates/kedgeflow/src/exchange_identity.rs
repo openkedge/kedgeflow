@@ -162,7 +162,7 @@ pub fn validate_snapshot(v: &Value) -> Result<()> {
     let s = SCHEMA.get_or_init(|| {
         crate::schema::compile(
             &serde_json::from_str(include_str!(
-                "../../../spec/drafts/exchange-identity-v0.1.schema.json"
+                "../spec/drafts/exchange-identity-v0.1.schema.json"
             ))
             .expect("embedded exchange identity schema"),
         )

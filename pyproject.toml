@@ -45,6 +45,19 @@ dev = [
 [project.scripts]
 kedgeflow = "kedgeflow.cli:app"
 
+[project.urls]
+Homepage = "https://github.com/openkedge/kedgeflow"
+Repository = "https://github.com/openkedge/kedgeflow"
+Issues = "https://github.com/openkedge/kedgeflow/issues"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src/kedgeflow",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/kedgeflow"]
 

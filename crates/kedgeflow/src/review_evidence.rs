@@ -24,7 +24,7 @@ fn refuse() -> Error {
 }
 pub fn result_schema() -> Value {
     serde_json::from_str(include_str!(
-        "../../../spec/drafts/review-evidence-result-v0.1.schema.json"
+        "../spec/drafts/review-evidence-result-v0.1.schema.json"
     ))
     .expect("embedded review result schema")
 }

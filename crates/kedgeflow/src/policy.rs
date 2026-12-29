@@ -19,7 +19,7 @@ use serde_json::{Value, json};
 use std::{collections::BTreeMap, str::FromStr};
 
 pub const CEDAR_PROFILE: &str = "KF-CEDAR-LEAF-0.1-draft";
-const CEDAR_SCHEMA: &str = include_str!("../../../spec/drafts/cedar-leaf-v0.1.schema.json");
+const CEDAR_SCHEMA: &str = include_str!("../spec/drafts/cedar-leaf-v0.1.schema.json");
 const CERTIFICATE_SCHEMA: &str =
     "https://kedgeflow.dev/spec/v0.9/kedgeflow.schema.json#/$defs/AdmissionCertificate";
 

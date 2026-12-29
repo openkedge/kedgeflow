@@ -36,9 +36,8 @@ pub fn verify_record(
 ) -> Result<Envelope> {
     static PIN: OnceLock<std::result::Result<Validator, String>> = OnceLock::new();
     let pin = PIN.get_or_init(|| {
-        let schema: Value =
-            serde_json::from_str(include_str!("../../../spec/kedgeflow.schema.json"))
-                .map_err(|_| "invalid embedded record schema".to_owned())?;
+        let schema: Value = serde_json::from_str(include_str!("../spec/kedgeflow.schema.json"))
+            .map_err(|_| "invalid embedded record schema".to_owned())?;
         compile(&schema).map_err(|_| "cannot compile embedded record schema".to_owned())
     });
     let validator = pin

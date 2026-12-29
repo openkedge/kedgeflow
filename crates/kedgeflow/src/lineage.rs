@@ -82,15 +82,15 @@ fn validate(value: &Value) -> Result<()> {
     let (slot, raw) = match value["profile"].as_str() {
         Some(crate::managed_drain_pending::LINEAGE_PROFILE) => (
             &PENDING_SCHEMA,
-            include_str!("../../../spec/drafts/managed-pending-lineage-v0.1.schema.json"),
+            include_str!("../spec/drafts/managed-pending-lineage-v0.1.schema.json"),
         ),
         Some(PROFILE) => (
             &SCHEMA,
-            include_str!("../../../spec/drafts/admission-lineage-v0.1.schema.json"),
+            include_str!("../spec/drafts/admission-lineage-v0.1.schema.json"),
         ),
         Some(LEASE_PROFILE) => (
             &LEASE_SCHEMA,
-            include_str!("../../../spec/drafts/admission-lineage-v0.2.schema.json"),
+            include_str!("../spec/drafts/admission-lineage-v0.2.schema.json"),
         ),
         _ => return Err(invalid("unknown lineage profile")),
     };

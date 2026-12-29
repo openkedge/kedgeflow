@@ -78,7 +78,7 @@ pub(crate) fn validate(raw: &[u8]) -> bool {
     let pin = PIN.get_or_init(|| {
         crate::schema::compile(
             &serde_json::from_str(include_str!(
-                "../../../spec/drafts/static-lease-http-v0.1.schema.json"
+                "../spec/drafts/static-lease-http-v0.1.schema.json"
             ))
             .expect("lease schema"),
         )

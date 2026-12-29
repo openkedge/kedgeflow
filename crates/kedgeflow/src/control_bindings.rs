@@ -124,11 +124,11 @@ impl ControlBindingsBundle {
         let (slot, raw) = match profile_value["profile"].as_str() {
             Some(PROFILE) => (
                 &SCHEMA,
-                include_str!("../../../spec/drafts/control-bindings-v0.1.schema.json"),
+                include_str!("../spec/drafts/control-bindings-v0.1.schema.json"),
             ),
             Some(LEASE_PROFILE) => (
                 &LEASE_SCHEMA,
-                include_str!("../../../spec/drafts/control-bindings-v0.2.schema.json"),
+                include_str!("../spec/drafts/control-bindings-v0.2.schema.json"),
             ),
             _ => return Err(Error::Invalid("unknown historical profile".into())),
         };

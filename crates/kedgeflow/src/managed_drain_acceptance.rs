@@ -38,7 +38,7 @@ impl Proof {
         let schema = SCHEMA.get_or_init(|| {
             crate::schema::compile(
                 &serde_json::from_str(include_str!(
-                    "../../../spec/drafts/managed-drain-acceptance-v0.1.schema.json"
+                    "../spec/drafts/managed-drain-acceptance-v0.1.schema.json"
                 ))
                 .expect("embedded managed acceptance schema"),
             )

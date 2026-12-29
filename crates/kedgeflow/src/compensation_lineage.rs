@@ -225,7 +225,7 @@ impl Bundle {
         let pin = PIN.get_or_init(|| {
             crate::schema::compile(
                 &serde_json::from_str(include_str!(
-                    "../../../spec/drafts/compensation-lineage-v0.1.schema.json"
+                    "../spec/drafts/compensation-lineage-v0.1.schema.json"
                 ))
                 .expect("compound schema"),
             )

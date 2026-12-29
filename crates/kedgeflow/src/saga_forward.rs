@@ -26,10 +26,9 @@ pub(crate) fn validate(v: &Value, kind: &str) -> Result<()> {
         _ => return Err(refuse()),
     };
     let s = slot.get_or_init(|| {
-        let mut v: Value = serde_json::from_str(include_str!(
-            "../../../spec/drafts/saga-forward-v0.1.schema.json"
-        ))
-        .expect("saga forward schema");
+        let mut v: Value =
+            serde_json::from_str(include_str!("../spec/drafts/saga-forward-v0.1.schema.json"))
+                .expect("saga forward schema");
         v["$ref"] = json!(format!("#/$defs/{kind}"));
         crate::schema::compile(&v).expect("valid saga forward schema")
     });

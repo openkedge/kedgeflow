@@ -47,7 +47,7 @@ impl Topology {
         static SCHEMA: std::sync::OnceLock<jsonschema::Validator> = std::sync::OnceLock::new();
         let schema = SCHEMA.get_or_init(|| {
             let raw: Value = serde_json::from_str(include_str!(
-                "../../../spec/drafts/paired-action-domain-v0.1.schema.json"
+                "../spec/drafts/paired-action-domain-v0.1.schema.json"
             ))
             .expect("embedded paired-domain schema");
             crate::schema::compile(&raw).expect("valid embedded paired-domain schema")

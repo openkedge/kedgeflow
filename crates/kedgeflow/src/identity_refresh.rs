@@ -107,7 +107,7 @@ pub fn validate(value: &Value) -> Result<()> {
     let s = SCHEMA.get_or_init(|| {
         crate::schema::compile(
             &serde_json::from_str(include_str!(
-                "../../../spec/drafts/identity-refresh-v0.1.schema.json"
+                "../spec/drafts/identity-refresh-v0.1.schema.json"
             ))
             .expect("embedded refresh schema"),
         )

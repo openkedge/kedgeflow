@@ -2,10 +2,21 @@
 name = "kedgeflow"
 version = "0.9.0-alpha.2"
 description = "Bounded reference gateway for proposed KedgeFlow v0.9 profiles"
+readme = "../../README.md"
+homepage = "https://github.com/openkedge/kedgeflow"
+keywords = ["kedgeflow", "agent", "mcp", "gateway", "policy"]
+categories = ["command-line-utilities", "network-programming", "web-programming"]
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+include = [
+    "/src/**",
+    "/spec/kedgeflow.schema.json",
+    "/spec/drafts/*.schema.json",
+    "/migrations/postgres/*.sql",
+    "/Cargo.toml",
+]
 
 [features]
 selfhosted-pilot-tests = []

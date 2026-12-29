@@ -375,10 +375,9 @@ mod tests {
     use super::*;
     #[test]
     fn draft_witness_schema_is_closed_and_sequence_bounded() {
-        let schema: Value = serde_json::from_str(include_str!(
-            "../../../spec/drafts/restore-gate-v0.1.schema.json"
-        ))
-        .unwrap();
+        let schema: Value =
+            serde_json::from_str(include_str!("../spec/drafts/restore-gate-v0.1.schema.json"))
+                .unwrap();
         let validator = jsonschema::validator_for(&schema).unwrap();
         let h = RestoreHead {
             profile: PROFILE.into(),

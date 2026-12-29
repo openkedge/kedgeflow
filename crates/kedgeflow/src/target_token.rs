@@ -214,10 +214,8 @@ pub fn validate_claims(v: &Value) -> Result<()> {
     static SCHEMA: std::sync::OnceLock<jsonschema::Validator> = std::sync::OnceLock::new();
     let s = SCHEMA.get_or_init(|| {
         crate::schema::compile(
-            &serde_json::from_str(include_str!(
-                "../../../spec/drafts/target-token-v0.1.schema.json"
-            ))
-            .expect("embedded target token schema"),
+            &serde_json::from_str(include_str!("../spec/drafts/target-token-v0.1.schema.json"))
+                .expect("embedded target token schema"),
         )
         .expect("valid target token schema")
     });

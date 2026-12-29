@@ -24,7 +24,7 @@ pub(crate) fn validate(value: &Value, kind: &str) -> Result<()> {
     static PINS: OnceLock<std::result::Result<BTreeMap<String, jsonschema::Validator>, String>> =
         OnceLock::new();
     let pins=PINS.get_or_init(||{
-        let s:Value=serde_json::from_str(include_str!("../../../spec/drafts/hierarchical-leaf-v0.1.schema.json")).map_err(|e|e.to_string())?;
+        let s:Value=serde_json::from_str(include_str!("../spec/drafts/hierarchical-leaf-v0.1.schema.json")).map_err(|e|e.to_string())?;
         ["config","composite","binding"].into_iter().map(|k|{
             let v=json!({"$schema":"https://json-schema.org/draft/2020-12/schema","$ref":format!("#/$defs/{k}"),"$defs":s["$defs"]});
             Ok((k.into(),crate::schema::compile(&v).map_err(|e|e.to_string())?))

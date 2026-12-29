@@ -27,7 +27,7 @@ pub(crate) fn validate(value: &Value, kind: &str) -> Result<()> {
         std::result::Result<std::collections::BTreeMap<String, jsonschema::Validator>, String>,
     > = OnceLock::new();
     let pin = PIN.get_or_init(|| {
-        let schema: Value = serde_json::from_str(include_str!("../../../spec/drafts/a2a-root-resolution-v0.1.schema.json")).map_err(|e| e.to_string())?;
+        let schema: Value = serde_json::from_str(include_str!("../spec/drafts/a2a-root-resolution-v0.1.schema.json")).map_err(|e| e.to_string())?;
         ["registration","request","response","scope"].into_iter().map(|kind| {
             let selected = json!({"$schema":"https://json-schema.org/draft/2020-12/schema","$ref":format!("#/$defs/{kind}"),"$defs":schema["$defs"]});
             Ok((kind.to_owned(),crate::schema::compile(&selected).map_err(|e|e.to_string())?))

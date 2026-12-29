@@ -11,7 +11,7 @@ use std::sync::OnceLock;
 
 pub const PROFILE: &str = "KF-POSTGRES-RESERVATION-0.1-draft";
 pub const ACTION: &str = "postgres.reservation.set.v1";
-pub const MIGRATION: &str = include_str!("../../../migrations/postgres/0001-reservation.sql");
+pub const MIGRATION: &str = include_str!("../migrations/postgres/0001-reservation.sql");
 const MAX_RECORD_BYTES: usize = 32 * 1024;
 
 fn record(raw: &[u8]) -> Result<Value> {
@@ -27,7 +27,7 @@ pub fn validate(value: &Value) -> Result<()> {
     static PIN: OnceLock<std::result::Result<jsonschema::Validator, String>> = OnceLock::new();
     let pin = PIN.get_or_init(|| {
         let schema = serde_json::from_str(include_str!(
-            "../../../spec/drafts/postgres-reservation-v0.1.schema.json"
+            "../spec/drafts/postgres-reservation-v0.1.schema.json"
         ))
         .map_err(|_| "invalid PostgreSQL action schema".to_owned())?;
         crate::schema::compile(&schema).map_err(|_| "invalid local PostgreSQL schema".to_owned())
